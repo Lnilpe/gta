@@ -2158,6 +2158,8 @@ namespace NeptuneEvo.Core
                     shoesData = ClothesComponents.ClothesComponentData[gender][dictionary][id];
                 }
 
+                if (shoesData.Textures == null || !shoesData.Textures.Contains(texture)) return;
+
                 int tempPrice = !isDonate ? shoesData.Price : shoesData.Donate;
                 
                 int price = !isDonate ? Convert.ToInt32((tempPrice / 100f) * prod.Price) : tempPrice;
