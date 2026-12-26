@@ -664,7 +664,7 @@ namespace NeptuneEvo.Chars
                         clothesData.Donate = item.Donate;
                         clothesComponentData[false][ClothesComponent.Decals].TryAdd(item.Id, clothesData);
                     }
-                    OnSaveJsonClothes("Female_Decals", clothesComponentData[false][ClothesComponent.BodyArmors]);
+                    OnSaveJsonClothes("Female_Decals", clothesComponentData[false][ClothesComponent.Decals]);
 
                     clothesComponentData[true].TryAdd(ClothesComponent.Decals, new ConcurrentDictionary<int, ClothesData>());
                     foreach (var item in db.ClothesMaleDecals.ToList())
