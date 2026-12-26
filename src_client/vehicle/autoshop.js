@@ -82,6 +82,7 @@ gm.events.add('auto', async (act, index) => {
 		if (auto.entity == null || !mp.vehicles.exists(auto.entity)) return;
 		switch (act) {
 			case "model":
+				if (!autoModels || !autoModels[index]) return;
 				auto.model = autoModels[index].modelName;
 				await global.loadModel(auto.model).then(
 					response => {
@@ -102,6 +103,7 @@ gm.events.add('auto', async (act, index) => {
 				);
 				break;
 			case "color":
+				if (!colors[autoColors[index]]) return;
 				auto.color = autoColors[index];
 				auto.entity.setCustomPrimaryColour(colors[autoColors[index]][0], colors[autoColors[index]][1], colors[autoColors[index]][2]);
 				auto.entity.setCustomSecondaryColour(colors[autoColors[index]][0], colors[autoColors[index]][1], colors[autoColors[index]][2]);
